@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تحدي الـ 30 يوماً</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4efe6;--cd:rgba(255,255,255,.72);--tx:#1b2433;--mu:#69738a;--ac:#10b981;--ac2:#f59e0b;--bd:rgba(0,0,0,.08);--in:rgba(0,0,0,.05)}
+:root[data-t=dark]{--bg:#060b18;--cd:rgba(22,32,60,.62);--tx:#eef2fb;--mu:#9aa6c2;--bd:rgba(255,255,255,.09);--in:rgba(255,255,255,.06)}
+*{box-sizing:border-box;margin:0;font-family:Cairo,sans-serif}
+html,body{min-height:100%}
+body{background:var(--bg);color:var(--tx);overflow-x:hidden;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+.orb{position:fixed;border-radius:50%;filter:blur(80px);opacity:.45;z-index:0;animation:fl 16s ease-in-out infinite alternate}
+.o1{width:380px;height:380px;background:#10b981;top:-100px;right:-80px}.o2{width:340px;height:340px;background:#6366f1;bottom:-80px;left:-80px;animation-delay:-5s}.o3{width:260px;height:260px;background:#f59e0b;top:45%;left:40%;opacity:.25;animation-delay:-9s}
+@keyframes fl{to{transform:translate(60px,-50px) scale(1.2)}}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}}
+@keyframes bst{to{transform:translate(var(--x),var(--y)) scale(.3);opacity:0}}
+@keyframes mq{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:24px;padding:18px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);animation:pop .5s both;position:relative}
+.card:hover{border-color:var(--ac)}
+h2{font-size:1.05rem;font-weight:800;margin-bottom:12px}
+.mu{color:var(--mu);font-size:.78rem}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{width:100%;background:var(--in);border:1px solid var(--bd);border-radius:14px;padding:11px 13px;outline:none;font-size:.9rem}
+input:focus,textarea:focus{border-color:var(--ac);box-shadow:0 0 0 3px rgba(16,185,129,.2)}
+textarea{resize:none}
+.b{border:0;cursor:pointer;border-radius:14px;padding:10px 16px;font-weight:700;background:var(--in);transition:.2s}
+.b:hover{transform:translateY(-2px)}
+.p{background:linear-gradient(135deg,#10b981,#0d9488);color:#fff;box-shadow:0 6px 18px rgba(16,185,129,.35)}
+.r{background:#e11d48;color:#fff}
+.row{display:flex;gap:8px;align-items:center}.sp{justify-content:space-between}.w{flex-wrap:wrap}
+.g{display:grid;gap:14px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.bar{height:10px;border-radius:99px;background:var(--in);overflow:hidden}.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#f59e0b,#10b981);transition:width .6s}
+.ov{position:fixed;inset:0;z-index:50;background:rgba(3,7,18,.78);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
+.ov[hidden],[hidden]{display:none!important}
+.ov .card{max-width:440px;width:100%;margin:auto}
+#app{position:relative;z-index:1;min-height:100vh}
+.rib{overflow:hidden;white-space:nowrap;background:linear-gradient(90deg,#065f46,#0f766e);color:#fde68a;font-size:.8rem;padding:5px 0}
+.rib span{display:inline-block;animation:mq 22s linear infinite}
+main{max-width:980px;margin:auto;padding:14px 14px 100px}
+#nav{position:fixed;bottom:0;left:0;right:0;z-index:20;display:flex;background:var(--cd);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--bd);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0))}
+#nav button{flex:1;border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.7rem;font-weight:700;color:var(--mu);padding:6px;border-radius:14px}
+#nav button span{font-size:1.3rem}#nav .on{color:#fff;background:linear-gradient(135deg,#10b981,#0d9488)}
+#strip{display:flex;gap:6px;overflow-x:auto;padding:6px 2px;scrollbar-width:none;margin-bottom:12px}
+#strip::-webkit-scrollbar{display:none}
+.dy{flex:0 0 38px;height:38px;border-radius:12px;border:1px solid var(--bd);background:var(--cd);cursor:pointer;font-weight:800;font-size:.8rem;position:relative}
+.dy.f{background:rgba(16,185,129,.25)}.dy.h{background:rgba(245,158,11,.25)}.dy.s{background:var(--ac);color:#fff;transform:scale(1.1)}
+.dy.t::after{content:"";position:absolute;top:2px;right:2px;width:7px;height:7px;border-radius:50%;background:#f59e0b}
+.it{display:flex;align-items:center;gap:10px;padding:11px;border-radius:14px;background:var(--in);border:1px solid var(--bd);cursor:pointer;width:100%;text-align:right;margin-bottom:8px;font-size:.88rem;font-weight:600}
+.it.d{opacity:.55;text-decoration:line-through}
+.bx{width:22px;height:22px;border-radius:7px;border:2px solid var(--mu);display:grid;place-items:center;font-size:.7rem;flex:none;color:#fff}
+.d .bx{background:var(--ac);border-color:var(--ac)}
+.pr{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.pr button{padding:10px 2px;font-size:.78rem}.pr .on{background:var(--ac);color:#fff}
+.hero{background:linear-gradient(135deg,#064e3b,#0f172a);color:#fff;overflow:hidden}
+.hero::after{content:"✦";position:absolute;left:14px;top:-10px;font-size:5rem;opacity:.1;animation:fl 8s infinite alternate}
+.big{font-size:1.7rem;font-weight:900}
+.hg{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-top:8px}
+.hg button{height:26px;border-radius:8px;border:1px solid var(--bd);background:var(--in);font-size:.65rem;cursor:pointer;font-weight:700}
+.hg .on{background:var(--ac);color:#fff}.hg.q .on{background:#e11d48}
+.mood{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.mood button{padding:8px 2px;font-size:1.5rem;border:1px solid var(--bd);border-radius:14px;background:var(--in);cursor:pointer}
+.mood .on{border-color:var(--ac);background:rgba(16,185,129,.2);transform:scale(1.1)}
+.bu{position:fixed;z-index:99;pointer-events:none;animation:bst .8s forwards;font-size:1.1rem}
+#ts{position:fixed;top:12px;left:12px;right:12px;z-index:90;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.to{background:#064e3b;color:#fff;padding:11px 18px;border-radius:16px;font-weight:700;font-size:.85rem;box-shadow:0 8px 24px rgba(0,0,0,.35);animation:pop .4s both}
+.chip{display:inline-flex;gap:6px;padding:5px 12px;border-radius:99px;background:rgba(16,185,129,.18);font-size:.78rem;font-weight:700;margin:3px}
+.ring{transform:rotate(-90deg)}.ring circle{fill:none;stroke-width:10;stroke-linecap:round}
+@media(min-width:900px){
+#nav{top:0;bottom:auto;right:0;left:auto;width:96px;height:100vh;flex-direction:column;justify-content:center;gap:10px;border-top:0;border-left:1px solid var(--bd)}
+main{margin-right:110px;max-width:1000px;padding-bottom:30px}.rib{margin-right:96px}}
+@media(max-width:640px){.g4{grid-template-columns:repeat(2,1fr)}.g3,.g2{grid-template-columns:1fr}.g3.k{grid-template-columns:1fr}.big{font-size:1.4rem}}
+.rib span{animation-duration:90s}
+#mc{position:fixed;left:10px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:15;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;animation:wk 40s ease-in-out infinite}
+@keyframes wk{50%{transform:translateX(min(55vw,520px))}}
+#mb{background:var(--cd);border:1px solid var(--bd);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:16px;padding:7px 11px;font-size:.75rem;font-weight:700;max-width:170px;margin-bottom:4px}
+.mcb{animation:bnc 2.2s ease-in-out infinite}@keyframes bnc{50%{transform:translateY(-8px)}}
+.mcw{transform-origin:72px 80px;animation:wv 1.1s ease-in-out infinite}@keyframes wv{0%,100%{transform:rotate(-135deg)}50%{transform:rotate(-168deg)}}
+.bl{animation:bk 4s infinite}@keyframes bk{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@media(min-width:900px){#mc{bottom:14px}}
+</style>
+</head>
+<body>
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+
+<div id="auth" class="ov"><div class="card">
+ <div style="text-align:center;font-size:2.6rem">🌙</div>
+ <h2 style="text-align:center;font-size:1.3rem">تحدي الـ 30 يوماً</h2>
+ <div class="row" style="margin-bottom:12px"><button class="b p" id="tin" style="flex:1" onclick="am('in')">تسجيل الدخول</button><button class="b" id="tup" style="flex:1" onclick="am('up')">حساب جديد</button></div>
+ <div class="g" style="gap:10px">
+  <input id="an" placeholder="الاسم" hidden>
+  <select id="at" hidden><option>مكافح</option><option>مكافحة</option><option>بطل</option><option>بطلة</option></select>
+  <input id="ae" type="email" dir="ltr" placeholder="البريد الإلكتروني">
+  <input id="ap" type="password" dir="ltr" placeholder="كلمة المرور (6 أحرف على الأقل)">
+  <button class="b p" onclick="doAuth()">متابعة</button>
+  <p id="aerr" style="color:#f43f5e;font-size:.8rem;text-align:center"></p>
+  <p class="mu" style="text-align:center">الحسابات وبياناتك تُحفظ على هذا الجهاز/المتصفح.</p>
+ </div></div></div>
+
+<div id="wel" class="ov" hidden><div class="card hero" style="text-align:center;padding:28px">
+ <div style="font-size:3rem">🕌</div><h2 id="w1" style="font-size:1.4rem"></h2><p id="w2" style="margin:8px 0;font-size:1.05rem;line-height:1.9"></p>
+ <p style="color:#fde68a;margin-bottom:16px">اللهم صلِّ وسلِّم وبارك على سيدنا محمد ﷺ</p>
+ <button class="b p" onclick="$('wel').hidden=true">يلا نبدأ 🚀</button></div></div>
+
+<div id="app" hidden>
+ <div class="rib"><span>اللهم صلِّ وسلِّم وبارك على سيدنا محمد ﷺ &nbsp;•&nbsp; سبحان الله وبحمده سبحان الله العظيم &nbsp;•&nbsp; لا حول ولا قوة إلا بالله &nbsp;•&nbsp; اللهم صلِّ على محمد وعلى آل محمد</span></div>
+ <main><header class="row sp w" style="margin-bottom:12px">
+  <div class="row"><div id="av" style="font-size:2rem">🌱</div><div><b id="hg" style="font-size:1.1rem"></b><div class="mu" id="hd"></div></div></div>
+  <div class="row"><span id="tp" class="chip" hidden></span><a id="yt" class="b" target="_blank" rel="noopener" style="text-decoration:none">▶</a><button class="b" onclick="TH()" id="thb">🌙</button><button class="b" onclick="openSet()">⚙️</button></div>
+ </header><div id="strip"></div><div id="view"></div></main>
+ <nav id="nav"></nav>
+</div>
+<div id="mc" hidden onclick="mcTalk()"><div id="mb">مرحباً يا مكافح! 💪</div>
+<svg viewBox="0 0 100 130" width="92" height="120"><ellipse cx="50" cy="126" rx="26" ry="4" fill="rgba(0,0,0,.25)"/><g class="mcb">
+<rect x="23" y="78" width="9" height="28" rx="4.5" fill="#10b981"/><circle cx="27.5" cy="107" r="5" fill="#f1c27d"/>
+<rect x="28" y="70" width="44" height="50" rx="18" fill="#10b981"/><rect x="38" y="114" width="10" height="10" rx="4" fill="#064e3b"/><rect x="52" y="114" width="10" height="10" rx="4" fill="#064e3b"/>
+<g class="mcw"><rect x="67.500" y="80" width="9" height="28" rx="4.5" fill="#10b981"/><circle cx="72" cy="109" r="5" fill="#f1c27d"/></g>
+<circle cx="50" cy="46" r="26" fill="#f1c27d"/><path d="M25 42 Q50 4 75 42 Q50 34 25 42Z" fill="#fff"/><path d="M26 41 Q50 33 74 41" stroke="#10b981" stroke-width="3" fill="none"/>
+<ellipse class="bl" style="transform-origin:41px 49px" cx="41" cy="49" rx="2.800" ry="3.600" fill="#1b2433"/><ellipse class="bl" style="transform-origin:59px 49px" cx="59" cy="49" rx="2.800" ry="3.600" fill="#1b2433"/>
+<circle cx="34" cy="57" r="4" fill="#fb7185" opacity=".45"/><circle cx="66" cy="57" r="4" fill="#fb7185" opacity=".45"/><path d="M41 58 Q50 67 59 58" stroke="#7c2d12" stroke-width="2.500" fill="none" stroke-linecap="round"/></g></svg></div>
+<div id="modal" class="ov" hidden></div><div id="ts"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls={g(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},s(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const GOAL=720,C=2*Math.PI*52;
+const PR=[['fajr','الفجر'],['dhuhr','الظهر'],['asr','العصر'],['maghrib','المغرب'],['isha','العشاء']];
+const NAV=[['home','🏠','الرئيسية'],['tasks','✅','المهام'],['study','⏱️','المذاكرة'],['habits','🌿','العادات'],['adhkar','📿','الأذكار']];
+const LV=[[0,'🌱','بذرة الأمل','نبتة نورت'],[10,'🌿','نبتة نورت','شجيرة صامدة'],[35,'🌳','شجيرة صامدة','شجرة مثمرة'],[65,'🌴','شجرة مثمرة','قمة الإنجاز'],[90,'👑','قمة الإنجاز','—']];
+const CH=['ضع الهاتف بعيداً ساعة كاملة','اشرب كوب ماء الآن','رتّب مكانك قبل النوم','اتصل بقريب أو صديق','امشِ 15 دقيقة في الهواء الطلق','اكتب 3 أشياء تشكر الله عليها','نم مبكراً الليلة'];
+const QT=['قليلٌ دائم خيرٌ من كثيرٍ منقطع.','ابدأ من حيث أنت، بما معك.','الاستمرار أقوى من الحماس.','كل يوم صغير يصنع تغييراً كبيراً.','اجعل نيّتك لله يهوّن عليك التعب.'];
+let U=null,S=null,mode='in';
+const nd=()=>({pr:{},quran:false,adhkar:false,tasks:[],sess:[],j:{mood:0,f:'',l:'',i:''}});
+const ns=(n,t)=>({name:n,title:t||'مكافح',theme:matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light',start:new Date().toISOString().slice(0,10),sel:1,tab:'home',subjects:[],yt:'https://www.youtube.com',habits:[],days:{},tasbeeh:0,timer:{mode:'focus',min:120,left:7200,end:0,run:false,day:1,subj:'',note:''}});
+const D=n=>S.days[n]||(S.days[n]=nd());
+const save=()=>ls.s('c30_d_'+U,S);
+async function H(s){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch{return btoa(unescape(encodeURIComponent(s)))}}
+function am(m){mode=m;$('an').hidden=$('at').hidden=m=='in';$('tin').className='b'+(m=='in'?' p':'');$('tup').className='b'+(m=='up'?' p':'');$('aerr').textContent=''}
+async function doAuth(){
+ const e=$('ae').value.trim().toLowerCase(),p=$('ap').value,er=$('aerr');
+ if(!/^\S+@\S+\.\S+$/.test(e))return er.textContent='اكتب بريداً إلكترونياً صحيحاً';
+ if(p.length<6)return er.textContent='كلمة المرور 6 أحرف على الأقل';
+ const us=ls.g('c30_users')||{},h=await H(e+'|'+p+'|c30');
+ if(mode=='up'){const n=$('an').value.trim();if(!n)return er.textContent='اكتب اسمك';if(us[e])return er.textContent='هذا البريد مسجّل بالفعل، سجّل الدخول';
+  us[e]={h};ls.s('c30_users',us);ls.s('c30_d_'+e,ns(n,$('at').value))}
+ else if(!us[e]||us[e].h!==h)return er.textContent='البريد أو كلمة المرور غير صحيحة';
+ ls.s('c30_sess',e);enter(e,true)}
+function enter(e,welcome){
+ U=e;S=Object.assign(ns('صديقي'),ls.g('c30_d_'+e)||{});S.title=({'معافر':'مكافح','معافرة':'مكافحة'})[S.title]||S.title;if(!S.timer.run&&[50,25].includes(S.timer.min)){S.timer.min=120;S.timer.left=7200;S.timer.mode='focus'}$('mc').hidden=false;
+ $('auth').hidden=true;$('app').hidden=false;theme();R();draw();
+ if(welcome){const m=new Date().getHours()<12;
+  $('w1').textContent=`${m?'صباح الخير ☀️':'مساء الخير 🌙'} — أهلاً وسهلاً يا ${S.title} ${S.name}`;
+  $('w2').textContent=m?'أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له':'أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له';$('wel').hidden=false}
+ tick()}
+function logout(){ls.s('c30_sess',null);location.reload()}
+function theme(){document.documentElement.dataset.t=S.theme;$('thb').textContent=S.theme=='dark'?'☀️':'🌙'}
+function TH(){S.theme=S.theme=='dark'?'light':'dark';save();theme()}
+function toast(m){const t=document.createElement('div');t.className='to';t.textContent=m;$('ts').appendChild(t);setTimeout(()=>t.remove(),3500)}
+document.addEventListener('click',e=>{if(!e.target.closest('.ck'))return;for(let i=0;i<9;i++){const s=document.createElement('span');s.className='bu';s.textContent=['✨','🌟','💚','⭐'][i%4];s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';s.style.setProperty('--x',(Math.random()*160-80)+'px');s.style.setProperty('--y',(Math.random()*-130-10)+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),850)}});
+setInterval(()=>{if(U)toast('﷽ اللهم صلِّ وسلِّم على نبينا محمد ﷺ')},15*60*1000);
+
+function cur(){const a=new Date(S.start+'T00:00:00'),n=new Date();return Math.min(30,Math.max(1,Math.floor((new Date(n.getFullYear(),n.getMonth(),n.getDate())-a)/864e5)+1))}
+const smin=n=>D(n).sess.reduce((a,s)=>a+s.m,0);
+function pct(n){const d=D(n);let t=7+d.tasks.length+1,x=PR.filter(p=>d.pr[p[0]]).length+(d.quran?1:0)+(d.adhkar?1:0)+d.tasks.filter(k=>k.d).length+Math.min(1,smin(n)/GOAL);return Math.round(x/t*100)}
+const fmtm=m=>Math.floor(m/60)+' س '+m%60+' د';
+function sel(n){S.sel=n;save();R()}
+function tab(t){S.tab=t;save();R()}
+
+function R(){
+ const cd=cur();let sum=0;for(let i=1;i<=30;i++)sum+=pct(i);const all=Math.round(sum/30);
+ const L=[...LV].reverse().find(l=>all>=l[0]);
+ $('av').textContent=L[1];$('hg').textContent=`أهلاً يا ${S.title} ${esc(S.name)}`;$('yt').href=S.yt||'https://www.youtube.com';
+ try{$('hd').textContent=new Intl.DateTimeFormat('ar-EG',{weekday:'long',day:'numeric',month:'long'}).format(new Date())+' • متبقي '+(30-cd)+' يوماً'}catch{}
+ $('nav').innerHTML=NAV.map(n=>`<button class="${S.tab==n[0]?'on':''}" onclick="tab('${n[0]}')"><span>${n[1]}</span>${n[2]}</button>`).join('');
+ $('strip').innerHTML=Array.from({length:30},(_,i)=>{const n=i+1,p=pct(n);return`<button class="dy ${S.sel==n?'s':p>=80?'f':p>0?'h':''} ${n==cd?'t':''}" onclick="sel(${n})">${n}</button>`}).join('');
+ $('view').innerHTML=V[S.tab](all,L,cd);draw()}
+
+const ring=(p,c,s)=>`<svg width="120" height="120" viewBox="0 0 120 120" class="ring"><circle cx="60" cy="60" r="52" stroke="var(--in)"/><circle cx="60" cy="60" r="52" stroke="${c}" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-Math.min(1,p))}" style="transition:stroke-dashoffset .8s"/></svg>`;
+const V={
+home(all,L,cd){
+ let pray=0,fajr=0,qr=0,tot=0,sm={};S.subjects.forEach(s=>sm[s]=0);
+ for(let i=1;i<=30;i++){const d=D(i);PR.forEach(p=>{if(d.pr[p[0]])pray++});if(d.pr.fajr)fajr++;if(d.quran)qr++;d.sess.forEach(s=>{tot+=s.m;sm[s.s]=(sm[s.s]||0)+s.m})}
+ let best=0,bd=0,st=0;for(let i=1;i<=30;i++){const p=pct(i);if(p>best){best=p;bd=i}}
+ for(let i=cd;i>=1;i--){if(pct(i)>=50)st++;else if(i!=cd)break}
+ const wk=[[1,7],[8,14],[15,21],[22,28],[29,30]].map((w,i)=>{let s=0;for(let d=w[0];d<=w[1];d++)s+=pct(d);const a=Math.round(s/(w[1]-w[0]+1));return`<div style="margin-bottom:10px"><div class="row sp mu"><b>${i<4?'الأسبوع '+['الأول','الثاني','الثالث','الرابع'][i]:'الحسم الختامي'}</b><span>${a}%</span></div><div class="bar"><i style="width:${a}%"></i></div></div>`}).join('');
+ const mx=Math.max(1,...Object.values(sm)),sb=Object.entries(sm).map(([k,v])=>`<div style="margin-bottom:10px"><div class="row sp mu"><b>${esc(k)}</b><span>${fmtm(v)}</span></div><div class="bar"><i style="width:${v/mx*100}%"></i></div></div>`).join('')||'<p class="mu">أضف موادك من تبويب المذاكرة وسجّل جلساتك.</p>';
+ const td=smin(S.sel);
+ return`<div class="g"><div class="card hero"><div class="row sp w"><div class="row"><span style="font-size:2.6rem">${L[1]}</span><div><div class="mu" style="color:#6ee7b7">مرحلتك</div><div class="big">${L[2]}</div></div></div><div style="min-width:200px;flex:1;max-width:280px"><div class="row sp" style="font-size:.8rem"><span>التالي: ${L[3]}</span><b>${all}%</b></div><div class="bar" style="margin-top:6px"><i style="width:${all}%"></i></div></div></div></div>
+ <div class="g g4"><div class="card"><div class="mu">🎯 التقدم الكلي</div><div class="big">${all}%</div></div><div class="card"><div class="mu">🔥 السلسلة</div><div class="big">${st} يوم</div></div><div class="card"><div class="mu">🏆 أفضل يوم</div><div class="big">${bd?'يوم '+bd:'—'}</div></div><div class="card"><div class="mu">📚 إجمالي المذاكرة</div><div class="big" style="font-size:1.2rem">${fmtm(tot)}</div></div></div>
+ <div class="g g2"><div class="card row sp"><div><h2>🎓 هدف مذاكرة اليوم ${S.sel}</h2><div class="big">${fmtm(td)}</div><div class="mu">من 12 ساعة</div></div><div style="position:relative">${ring(td/GOAL,'#f59e0b')}<b style="position:absolute;inset:0;display:grid;place-items:center">${Math.round(Math.min(1,td/GOAL)*100)}%</b></div></div>
+ <div class="card" style="text-align:center"><h2>📿 المسبحة</h2><button class="b p ck" style="font-size:1.6rem;width:110px;height:110px;border-radius:50%" onclick="S.tasbeeh++;save();R()">${S.tasbeeh}</button><div><button class="b" style="margin-top:8px" onclick="S.tasbeeh=0;save();R()">تصفير</button></div></div></div>
+ <div class="card"><h2>🕌 متتبع العبادة</h2><div class="g g3 k">${[['الصلوات',pray,150],['الفجر',fajr,30],['الورد',qr,30]].map(x=>`<div><div class="row sp mu"><b>${x[0]}</b><span>${x[1]}/${x[2]}</span></div><div class="bar" style="margin-top:6px"><i style="width:${x[1]/x[2]*100}%"></i></div></div>`).join('')}</div></div>
+ <div class="g g2"><div class="card"><h2>📅 الأسابيع</h2>${wk}</div><div class="card"><h2>📊 ساعات المواد</h2>${sb}</div></div>
+ <div class="card" style="text-align:center">💡 ${QT[cd%QT.length]}</div></div>`},
+tasks(){
+ const d=D(S.sel),p=pct(S.sel),ci=D(S.sel).ci||(S.sel%CH.length);
+ return`<div class="g"><div class="card row sp w"><div><h2 style="margin:0">اليوم ${S.sel} من 30</h2><span class="mu">${[1,4].includes(S.sel%7)?'🌙 تذكير: صيام الإثنين والخميس':'استعن بالله ولا تعجز'}</span></div><div style="min-width:150px"><b style="color:var(--ac)">${p}%</b><div class="bar"><i style="width:${p}%"></i></div></div></div>
+ <div class="card"><h2>🕌 الصلوات الخمس</h2><div class="pr">${PR.map(x=>`<button class="b ck ${d.pr[x[0]]?'on':''}" onclick="tg('pr','${x[0]}')">${d.pr[x[0]]?'✓':'🕌'}<br>${x[1]}</button>`).join('')}</div>
+ <div style="margin-top:12px">${[['quran','📖 الورد اليومي من القرآن'],['adhkar','🤲 أذكار الصباح والمساء']].map(x=>`<button class="it ck ${d[x[0]]?'d':''}" onclick="tg('${x[0]}')"><span class="bx">${d[x[0]]?'✓':''}</span>${x[1]}</button>`).join('')}</div></div>
+ <div class="card"><h2>📝 مهامي</h2><form class="row" onsubmit="addT(event)" style="margin-bottom:12px"><input id="nt" placeholder="اكتب مهمتك هنا..."><button class="b p">إضافة</button></form>
+ ${d.tasks.length?d.tasks.map((t,i)=>`<div class="row"><button class="it ck ${t.d?'d':''}" onclick="tt(${i})"><span class="bx">${t.d?'✓':''}</span>${esc(t.t)}</button><button class="b" style="margin-bottom:8px" onclick="dt(${i})">🗑️</button></div>`).join(''):'<p class="mu" style="text-align:center;padding:14px">لا مهام بعد — أنت من يحدد مهامك. ابدأ بكتابة أول واحدة ✍️</p>'}</div>
+ <div class="card row sp w"><div><div class="mu">✨ اقتراح اليوم</div><b>${CH[ci%CH.length]}</b></div><div class="row"><button class="b ck ${d.cd?'on':''}" onclick="D(S.sel).cd=!D(S.sel).cd;save();R()">${d.cd?'✓ تم':'تم؟'}</button><button class="b" onclick="D(S.sel).ci=(${ci}+1)%${CH.length};save();R()">🔄</button></div></div></div>`},
+study(){
+ const t=S.timer,tl=t.mode=='focus'?'جلسة تركيز':'استراحة',ss=D(S.sel).sess;
+ return`<div class="g"><div class="card" style="text-align:center"><div class="row w" style="justify-content:center;margin-bottom:10px">${[[120,'focus'],[10,'break']].map(x=>`<button class="b ${t.min==x[0]&&t.mode==x[1]?'p':''}" onclick="preset(${x[0]},'${x[1]}')">${x[0]==120?'ساعتان':x[0]+' د'}${x[1]=='break'?' ☕ راحة':''}</button>`).join('')}<input id="cm" type="number" min="1" max="180" placeholder="دقائق" style="width:80px"><button class="b" onclick="preset(+$('cm').value,'focus')">تعيين</button></div>
+ <div style="position:relative;width:240px;height:240px;margin:auto"><svg viewBox="0 0 120 120" class="ring" width="240" height="240"><circle cx="60" cy="60" r="52" stroke="var(--in)"/><circle id="tr" cx="60" cy="60" r="52" stroke="#10b981" stroke-dasharray="${C}"/></svg><div style="position:absolute;inset:0;display:grid;place-content:center"><div class="mu">${tl}</div><div id="td" style="font-size:3rem;font-weight:900">00:00</div></div></div>
+ <div class="g g2" style="margin:14px 0"><select onchange="S.timer.subj=this.value;save()"><option value="">مذاكرة عامة</option>${S.subjects.map(s=>`<option ${t.subj==s?'selected':''}>${esc(s)}</option>`).join('')}</select><input placeholder="ماذا ستنجز؟" value="${esc(t.note)}" oninput="S.timer.note=this.value;save()"></div>
+ <div class="row w" style="justify-content:center"><button class="b p" style="padding:13px 28px" onclick="tgl()">${t.run?'⏸ إيقاف':'▶ ابدأ'}</button><button class="b" onclick="rst()">↺</button><button class="b" onclick="manual()">+ تسجيل ما مضى</button></div>
+ <p class="mu" style="margin-top:10px">المؤقت يعمل بالوقت الفعلي، فيستمر حتى لو خرجت من الصفحة أو أغلقتها وتُسجَّل الجلسة عند عودتك.</p></div>
+ <div class="card"><h2>📚 موادي</h2><form class="row" onsubmit="addS(event)"><input id="ns" placeholder="أضف مادة أو مجالاً"><button class="b p">إضافة</button></form><div style="margin-top:8px">${S.subjects.map((s,i)=>`<span class="chip">${esc(s)}<a style="cursor:pointer" onclick="S.subjects.splice(${i},1);save();R()">×</a></span>`).join('')}</div></div>
+ <div class="card"><h2>📋 جلسات اليوم ${S.sel} — ${fmtm(smin(S.sel))}</h2>${ss.length?ss.map((s,i)=>`<div class="it" style="cursor:default"><b style="color:var(--ac)">${esc(s.s||'عامة')}</b><span class="chip">${s.m} د</span><span class="mu" style="flex:1">${esc(s.n||'')}</span><a style="cursor:pointer" onclick="D(S.sel).sess.splice(${i},1);save();R()">✕</a></div>`).join(''):'<p class="mu" style="text-align:center">لا جلسات بعد.</p>'}</div></div>`},
+habits(){
+ const hb=ty=>S.habits.map((h,i)=>({h,i})).filter(x=>x.h.type==ty).map(({h,i})=>`<div style="margin-bottom:14px"><div class="row sp"><b>${esc(h.name)}</b><span class="mu">${h.days.length}/30 <a style="cursor:pointer" onclick="S.habits.splice(${i},1);save();R()">🗑️</a></span></div><div class="hg ${ty=='quit'?'q':''}">${Array.from({length:30},(_,k)=>`<button class="ck ${h.days.includes(k+1)?'on':''}" onclick="hd(${i},${k+1})">${k+1}</button>`).join('')}</div></div>`).join('')||'<p class="mu">لا عادات بعد.</p>';
+ const j=D(S.sel).j;
+ return`<div class="g"><div class="g g2"><div class="card"><h2 style="color:#e11d48">🚫 عادات أريد تركها</h2><form class="row" onsubmit="addH(event,'quit')" style="margin-bottom:12px"><input id="hq" placeholder="اكتب العادة"><button class="b r">+</button></form>${hb('quit')}</div>
+ <div class="card"><h2 style="color:var(--ac)">🌱 عادات أريد بناءها</h2><form class="row" onsubmit="addH(event,'build')" style="margin-bottom:12px"><input id="hb" placeholder="اكتب العادة"><button class="b p">+</button></form>${hb('build')}</div></div>
+ <div class="card"><h2>📓 يوميات اليوم ${S.sel}</h2><div class="mood" style="max-width:420px;margin-bottom:12px">${['😫','😕','🙂','💪','🔥'].map((m,i)=>`<button class="ck ${j.mood==i+1?'on':''}" onclick="D(S.sel).j.mood=${i+1};save();R()">${m}</button>`).join('')}</div>
+ <div class="g g3">${[['f','💭 بماذا أشعر؟'],['l','🌟 ماذا أنجزت وتعلمت؟'],['i','🎯 ما الذي سأحسّنه غداً؟']].map(x=>`<div><div class="mu" style="margin-bottom:4px">${x[1]}</div><textarea rows="4" oninput="D(S.sel).j['${x[0]}']=this.value;save()">${esc(j[x[0]])}</textarea></div>`).join('')}</div></div></div>`}};
+
+function tg(k,sub){const d=D(S.sel);if(sub)d.pr[sub]=!d.pr[sub];else d[k]=!d[k];save();R()}
+function addT(e){e.preventDefault();const v=$('nt').value.trim();if(!v)return;D(S.sel).tasks.push({t:v,d:false});save();R()}
+function tt(i){const t=D(S.sel).tasks[i];t.d=!t.d;save();R()}
+function dt(i){D(S.sel).tasks.splice(i,1);save();R()}
+function addS(e){e.preventDefault();const v=$('ns').value.trim();if(v&&!S.subjects.includes(v))S.subjects.push(v);save();R()}
+function addH(e,ty){e.preventDefault();const el=$(ty=='quit'?'hq':'hb'),v=el.value.trim();if(!v)return;S.habits.push({type:ty,name:v,days:[]});save();R()}
+function hd(i,d){const a=S.habits[i].days,k=a.indexOf(d);k<0?a.push(d):a.splice(k,1);save();R()}
+
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+const tLeft=()=>S.timer.run?Math.max(0,Math.ceil((S.timer.end-Date.now())/1000)):S.timer.left;
+function beep(){try{const a=new(window.AudioContext||window.webkitAudioContext)();[523,659,784].forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=f;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.2,a.currentTime+i*.2);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+i*.2+.5);o.start(a.currentTime+i*.2);o.stop(a.currentTime+i*.2+.5)})}catch{}}
+function addSess(m,day,s,n){D(day).sess.unshift({s,m,n});}
+function finish(){const t=S.timer;t.run=false;if(t.mode=='focus')addSess(t.min,t.day,t.subj||'مذاكرة عامة',t.note);t.left=t.min*60;save();beep();
+ const msg=t.mode=='focus'?`أتممت ${t.min} دقيقة مذاكرة 🎉`:'انتهت الاستراحة 💪';toast(msg);try{if(Notification.permission=='granted')new Notification('تحدي الـ 30 يوماً',{body:msg})}catch{}R()}
+function draw(){if(!U)return;const t=S.timer,l=tLeft();const d=$('td');if(d){d.textContent=fmt(l);$('tr').style.strokeDashoffset=C*(1-l/(t.min*60))}
+ const p=$('tp');p.hidden=!t.run;p.textContent='⏱ '+fmt(l)}
+function tick(){if(S.timer.run&&Date.now()>=S.timer.end)finish();draw()}
+setInterval(()=>{if(U)tick()},500);document.addEventListener('visibilitychange',()=>{if(U)tick()});
+function tgl(){const t=S.timer;if(t.run){t.left=tLeft();t.run=false}else{t.end=Date.now()+t.left*1000;t.run=true;t.day=S.sel;try{Notification.requestPermission()}catch{}}save();R()}
+function rst(){const t=S.timer;t.run=false;t.left=t.min*60;save();R()}
+function preset(m,mo){if(!(m>=1&&m<=180))return toast('أدخل مدة بين 1 و 180 دقيقة');const t=S.timer;t.min=m;t.mode=mo;t.run=false;t.left=m*60;save();R()}
+function manual(){const t=S.timer,m=Math.round((t.min*60-tLeft())/60);if(m<1)return toast('لا يوجد وقت منقضٍ لتسجيله');addSess(m,S.sel,t.subj||'مذاكرة عامة',t.note);t.run=false;t.left=t.min*60;save();R();toast('تم تسجيل '+m+' دقيقة')}
+
+function openSet(){const m=$('modal');m.hidden=false;m.innerHTML=`<div class="card"><div class="row sp"><h2>⚙️ الإعدادات</h2><button class="b" onclick="$('modal').hidden=true">✕</button></div><div class="g" style="gap:10px"><input id="sn" value="${esc(S.name)}" placeholder="الاسم"><select id="st">${['مكافح','مكافحة','بطل','بطلة'].map(x=>`<option ${S.title==x?'selected':''}>${x}</option>`).join('')}</select><input id="sy" dir="ltr" value="${esc(S.yt)}" placeholder="رابط يوتيوب"><button class="b p" onclick="S.name=$('sn').value.trim()||S.name;S.title=$('st').value;S.yt=$('sy').value.trim()||S.yt;save();R();$('modal').hidden=true">حفظ</button><button class="b" onclick="exp()">⬇️ نسخة احتياطية</button><label class="b" style="text-align:center">⬆️ استعادة نسخة<input type="file" accept=".json" hidden onchange="imp(event)"></label><button class="b r" onclick="logout()">تسجيل الخروج</button></div></div>`}
+function exp(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='challenge30.json';a.click()}
+function imp(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o.days)throw 0;S=Object.assign(ns('صديقي'),o);save();theme();R();$('modal').hidden=true;toast('تمت الاستعادة 🎉')}catch{toast('ملف غير صالح')}};r.readAsText(f)}
+
+const MS=['سبحان الله وبحمده 🌿','ركّز وكمّل، أنت قدّها! 💪','اللهم صلِّ على محمد ﷺ','خطوة صغيرة كل يوم تكفي 🌱','لا تنسَ أذكارك 📿','استعن بالله ولا تعجز','أنت مكافح، كمّل! 🔥'];let mi=0;
+function mcTalk(){mi=(mi+1)%MS.length;$('mb').textContent=MS[mi]}setInterval(()=>{if(U)mcTalk()},9000);
+document.querySelector('.rib span').innerHTML=['سبحان الله','الحمد لله','لا إله إلا الله','الله أكبر','سبحان الله وبحمده سبحان الله العظيم','لا حول ولا قوة إلا بالله','أستغفر الله العظيم وأتوب إليه','لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير','حسبنا الله ونعم الوكيل','اللهم صلِّ وسلِّم وبارك على سيدنا محمد ﷺ','سبحان الله وبحمده عدد خلقه ورضا نفسه وزنة عرشه ومداد كلماته','رب اغفر لي وتب عليّ إنك أنت التواب الرحيم','يا حي يا قيوم برحمتك أستغيث','اللهم أعنّي على ذكرك وشكرك وحسن عبادتك'].join(' &nbsp;✦&nbsp; ');
+const AZ=[
+['اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ (آية الكرسي)',1],
+['قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ (الإخلاص)',3],
+['قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِنْ شَرِّ مَا خَلَقَ ۝ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ (الفلق)',3],
+['قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ (الناس)',3],
+['أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير. رب أسألك خير ما في هذا اليوم وخير ما بعده، وأعوذ بك من شر ما في هذا اليوم وشر ما بعده، رب أعوذ بك من الكسل وسوء الكبر، رب أعوذ بك من عذاب في النار وعذاب في القبر',1],
+['اللهم بك أصبحنا وبك أمسينا وبك نحيا وبك نموت وإليك النشور',1,'اللهم بك أمسينا وبك أصبحنا وبك نحيا وبك نموت وإليك المصير'],
+['اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك علي، وأبوء بذنبي فاغفر لي فإنه لا يغفر الذنوب إلا أنت (سيد الاستغفار)',1],
+['اللهم إني أصبحت أشهدك، وأشهد حملة عرشك وملائكتك وجميع خلقك، أنك أنت الله لا إله إلا أنت وحدك لا شريك لك، وأن محمداً عبدك ورسولك',4],
+['اللهم ما أصبح بي من نعمة أو بأحد من خلقك فمنك وحدك لا شريك لك، فلك الحمد ولك الشكر',1],
+['اللهم عافني في بدني، اللهم عافني في سمعي، اللهم عافني في بصري، لا إله إلا أنت',3],
+['اللهم إني أعوذ بك من الكفر والفقر، وأعوذ بك من عذاب القبر، لا إله إلا أنت',3],
+['حسبي الله لا إله إلا هو، عليه توكلت وهو رب العرش العظيم',7],
+['اللهم إني أسألك العفو والعافية في الدنيا والآخرة، اللهم إني أسألك العفو والعافية في ديني ودنياي وأهلي ومالي، اللهم استر عوراتي وآمن روعاتي، اللهم احفظني من بين يدي ومن خلفي وعن يميني وعن شمالي ومن فوقي، وأعوذ بعظمتك أن أغتال من تحتي',1],
+['اللهم عالم الغيب والشهادة فاطر السماوات والأرض، رب كل شيء ومليكه، أشهد أن لا إله إلا أنت، أعوذ بك من شر نفسي ومن شر الشيطان وشركه، وأن أقترف على نفسي سوءاً أو أجره إلى مسلم',1],
+['بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم',3],
+['رضيت بالله رباً، وبالإسلام ديناً، وبمحمد ﷺ نبياً',3],
+['يا حي يا قيوم برحمتك أستغيث، أصلح لي شأني كله ولا تكلني إلى نفسي طرفة عين',1],
+['أصبحنا على فطرة الإسلام، وعلى كلمة الإخلاص، وعلى دين نبينا محمد ﷺ، وعلى ملة أبينا إبراهيم حنيفاً مسلماً وما كان من المشركين',1],
+['اللهم إني أسألك علماً نافعاً، ورزقاً طيباً، وعملاً متقبلاً',1,null,'m'],
+['أعوذ بكلمات الله التامات من شر ما خلق',3,null,'e'],
+['سبحان الله وبحمده',100],
+['لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير',10],
+['أستغفر الله وأتوب إليه',100],
+['اللهم صلِّ وسلِّم وبارك على سيدنا محمد ﷺ',10]];
+const fx=t=>t.replace(/أصبح(ت|نا)?/g,(m,a)=>'أمس'+(a=='ت'?'يت':a=='نا'?'ينا':'ى')).replace(/هذا اليوم/g,'هذه الليلة').replace(/ما بعده/g,'ما بعدها');
+V.adhkar=()=>{const d=D(S.sel);d.az=d.az||{};const m=S.azm||(new Date().getHours()<12?'m':'e');
+const L=AZ.map((a,i)=>({a,i})).filter(x=>!x.a[3]||x.a[3]==m);const dn=L.filter(x=>(d.az[m+x.i]||0)>=x.a[1]).length;
+return`<div class="g"><div class="card row sp w"><div class="row"><button class="b ${m=='m'?'p':''}" onclick="S.azm='m';R()">☀️ أذكار الصباح</button><button class="b ${m=='e'?'p':''}" onclick="S.azm='e';R()">🌙 أذكار المساء</button></div><div style="min-width:160px"><div class="mu">${dn} / ${L.length} ذكر — اليوم ${S.sel}</div><div class="bar"><i style="width:${dn/L.length*100}%"></i></div></div></div>`+L.map(x=>{const c=d.az[m+x.i]||0,n=x.a[1],ok=c>=n,t=m=='e'?(x.a[2]||fx(x.a[0])):x.a[0];
+return`<div class="card" style="${ok?'opacity:.55':''}"><p style="line-height:2.1;font-size:1rem">${esc(t)}</p><div class="row sp" style="margin-top:10px"><span class="mu">التكرار: ${n}</span><button class="b ck ${ok?'p':''}" onclick="az('${m}${x.i}',${n})">${ok?'✓ تم':c+' / '+n+' — اضغط'}</button></div></div>`}).join('')+'</div>'};
+function az(k,n){const d=D(S.sel);d.az=d.az||{};d.az[k]=(d.az[k]||0)<n?(d.az[k]||0)+1:0;save();R()}
+am('in');const sess=ls.g('c30_sess');if(sess&&(ls.g('c30_users')||{})[sess]){S=Object.assign(ns('صديقي'),ls.g('c30_d_'+sess)||{});S.sel=cur();enter(sess,false)}
+</script>
+</body>
+</html>
